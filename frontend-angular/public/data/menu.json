@@ -5,6 +5,12 @@
       "name": "Home",
       "type": "link",
       "icon": "dashboard"
+    },
+    {
+      "route": "orders",
+      "name": "Orders",
+      "type": "link",
+      "icon": "dashboard"
     }
   ]
 }

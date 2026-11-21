@@ -8,8 +8,20 @@ import { Observable } from 'rxjs';
 export class OrderService {
   private http: HttpClient = inject(HttpClient);
 
-  public getAll(): Observable<PagedResult<OrderListItem>> {
-    return this.http.get<PagedResult<OrderListItem>>('/api/v1/orders');
+  public getAll(
+    search = '',
+    status: OrderStatus = OrderStatus.None,
+    page = 1,
+    pageSize = 20
+  ): Observable<PagedResult<OrderListItem>> {
+    return this.http.get<PagedResult<OrderListItem>>('/api/orders', {
+      params: {
+        Search: search,
+        Status: status,
+        Page: page,
+        PageSize: pageSize,
+      },
+    });
   }
 }
 

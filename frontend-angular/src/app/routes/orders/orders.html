@@ -1,0 +1,9 @@
+@if (loading) {
+  Ładowanie...
+} @else if (result && result.items.length > 0) {
+  @for (order of result.items; track order.id) {
+    <p>{{ order.orderNumber }}</p>
+  }
+} @else {
+  No orders
+}
