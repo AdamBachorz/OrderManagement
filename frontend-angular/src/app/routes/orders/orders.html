@@ -1,6 +1,7 @@
 <mtx-grid
   [data]="result?.items!"
   [columns]="columns"
+  [cellTemplate]="{ status: statusTpl }"
   [loading]="loading"
   [pageOnFront]="false"
   [length]="result?.totalCount!"
@@ -10,3 +11,20 @@
   (page)="onPageChange($event)"
   (sortChange)="onSortChange($event)"
 />
+
+<ng-template #statusTpl let-row>
+  @let info = getStatusInfo(row.status);
+  <span
+    [style.background-color]="info.bg"
+    [style.color]="info.color"
+    style="
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 12px;
+      display: inline-block;
+    "
+  >
+    {{ info.text }}
+  </span>
+</ng-template>

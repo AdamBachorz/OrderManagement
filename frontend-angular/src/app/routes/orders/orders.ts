@@ -53,14 +53,6 @@ export class Orders implements OnInit {
       field: 'status',
       sortable: true,
       type: 'tag',
-      tag: {
-        [OrderStatus.None]: { text: 'None', color: '' },
-        [OrderStatus.New]: { text: 'New', color: 'blue-600' },
-        [OrderStatus.Confirmed]: { text: 'Confirmed', color: 'cyan-600' },
-        [OrderStatus.Processing]: { text: 'Processing', color: 'orange-600' },
-        [OrderStatus.Completed]: { text: 'Completed', color: 'green-600' },
-        [OrderStatus.Cancelled]: { text: 'Cancelled', color: 'red-600' },
-      },
       minWidth: 130,
     },
     {
@@ -78,6 +70,9 @@ export class Orders implements OnInit {
         currencyCode: 'PLN',
         display: 'symbol',
         digitsInfo: '1.2-2',
+      },
+      formatter: (row: OrderListItem) => {
+        return `${row.totalAmount.toFixed(2).replace('.', ',')} PLN`;
       },
       minWidth: 140,
     },
@@ -105,6 +100,28 @@ export class Orders implements OnInit {
       ],
     },
   ];
+
+  getStatusInfo(status: OrderStatus | string): { text: string; bg: string; color: string } {
+    switch (status) {
+      case OrderStatus.New:
+      case 'New':
+        return { text: 'New', bg: '#e3f2fd', color: '#1565c0' };
+      case OrderStatus.Confirmed:
+      case 'Confirmed':
+        return { text: 'Confirmed', bg: '#e0f7fa', color: '#00838f' };
+      case OrderStatus.Processing:
+      case 'Processing':
+        return { text: 'Processing', bg: '#fff3e0', color: '#ef6c00' };
+      case OrderStatus.Completed:
+      case 'Completed':
+        return { text: 'Completed', bg: '#e8f5e9', color: '#2e7d32' };
+      case OrderStatus.Cancelled:
+      case 'Cancelled':
+        return { text: 'Cancelled', bg: '#ffebee', color: '#c62828' };
+      default:
+        return { text: 'None', bg: '#f5f5f5', color: '#616161' };
+    }
+  }
 
   onPageChange(e: PageEvent): void {
     this.query.page = e.pageIndex + 1;
