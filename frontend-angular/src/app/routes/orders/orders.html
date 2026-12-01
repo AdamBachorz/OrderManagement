@@ -1,9 +1,12 @@
-@if (loading) {
-  Ładowanie...
-} @else if (result && result.items.length > 0) {
-  @for (order of result.items; track order.id) {
-    <p>{{ order.orderNumber }}</p>
-  }
-} @else {
-  No orders
-}
+<mtx-grid
+  [data]="result?.items!"
+  [columns]="columns"
+  [loading]="loading"
+  [pageOnFront]="false"
+  [length]="result?.totalCount!"
+  [pageIndex]="query.page - 1"
+  [pageSize]="query.pageSize"
+  [pageSizeOptions]="[10, 25, 50]"
+  (page)="onPageChange($event)"
+  (sortChange)="onSortChange($event)"
+/>
