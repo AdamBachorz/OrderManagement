@@ -1,11 +1,11 @@
-@OrderManagement.Api_HostAddress = http://localhost:5198
+@OrderManagement.Api_HostAddress = http://localhost:14729
 
-GET {{OrderManagement.Api_HostAddress}}/todos/
+GET {{OrderManagement.Api_HostAddress}}/api/v1/test
 Accept: application/json
 
 ###
 
-GET {{OrderManagement.Api_HostAddress}}/todos/1
+GET {{OrderManagement.Api_HostAddress}}/api/v1/error-test
 Accept: application/json
 
 ###

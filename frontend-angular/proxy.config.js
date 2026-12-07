@@ -18,7 +18,7 @@ const PROXY_CONFIG = {
     // },
   },
   '/api': {
-    target: 'http://localhost:5198',
+    target: 'http://localhost:14729',
     secure: false,
     changeOrigin: true,
     pathRewrite: {
