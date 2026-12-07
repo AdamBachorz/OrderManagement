@@ -35,7 +35,7 @@ namespace OrderManagement.Application.Tests.TestHelpers
         {
             services.AddDbContext<AppDbContext>(builder =>
             {
-                builder.UseInMemoryDatabase("Dummy");
+                builder.UseInMemoryDatabase(Guid.NewGuid().ToString());
             });
 
             return services;
