@@ -24,6 +24,7 @@ WORKDIR /src
 COPY ["OrderManagement.Api/OrderManagement.Api.csproj", "OrderManagement.Api/"]
 COPY ["OrderManagement.Application/OrderManagement.Application.csproj", "OrderManagement.Application/"]
 COPY ["OrderManagement.Infrastructure/OrderManagement.Infrastructure.csproj", "OrderManagement.Infrastructure/"]
+COPY ["OrderManagement.Persistence/OrderManagement.Persistence.csproj", "OrderManagement.Persistence/"]
 COPY ["OrderManagement.Domain/OrderManagement.Domain.csproj", "OrderManagement.Domain/"]
 COPY ["OrderManagement.ServiceDefaults/OrderManagement.ServiceDefaults.csproj", "OrderManagement.ServiceDefaults/"]
 
