@@ -1,7 +1,7 @@
 ﻿using AutoFixture;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using OrderManagement.Infrastructure.Persistence;
+using OrderManagement.Persistence;
 
 namespace OrderManagement.Application.Tests.TestHelpers
 {

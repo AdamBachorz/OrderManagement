@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using OrderManagement.Application.Abstractions.Persistence;
 using OrderManagement.Application.Common;
+using OrderManagement.Persistence;
 using OrderManagement.Application.DTOs;
 using OrderManagement.Application.Exceptions;
 using OrderManagement.Domain.Enums;
@@ -16,7 +16,7 @@ namespace OrderManagement.Application.Features.Orders.Queries
             public const int MaxPageSize = 100;
         }
 
-    public sealed class GetOrdersQueryHandler(IAppDbContext db)
+    public sealed class GetOrdersQueryHandler(AppDbContext db)
     {
         public async Task<PagedResult<OrderListItemDto>> HandleAsync(
             GetOrdersQuery query,

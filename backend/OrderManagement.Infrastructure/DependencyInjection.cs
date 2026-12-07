@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using OrderManagement.Application.Abstractions;
-using OrderManagement.Application.Abstractions.Persistence;
-using OrderManagement.Infrastructure.Persistence;
+using OrderManagement.Application.Abstractions.Generators;
+using OrderManagement.Infrastructure.Persistence.Generators;
+using OrderManagement.Persistence;
 
 namespace OrderManagement.Infrastructure
 {
@@ -15,7 +15,7 @@ namespace OrderManagement.Infrastructure
                 ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
 
                 services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
-                services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+                services.AddScoped<ISequenceGenerator, PostgresSequenceGenerator>();
                 services.AddScoped<IOrderNumberGenerator, PostgresOrderNumberGenerator>();
 
                 return services;

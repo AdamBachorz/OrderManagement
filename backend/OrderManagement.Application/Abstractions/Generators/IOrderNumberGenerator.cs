@@ -1,4 +1,4 @@
-﻿namespace OrderManagement.Application.Abstractions
+﻿namespace OrderManagement.Application.Abstractions.Generators
 {
     public interface IOrderNumberGenerator
     {

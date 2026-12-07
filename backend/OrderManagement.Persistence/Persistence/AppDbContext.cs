@@ -1,10 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using OrderManagement.Application.Abstractions.Persistence;
 using OrderManagement.Domain.Entities;
 
-namespace OrderManagement.Infrastructure.Persistence
+namespace OrderManagement.Persistence
 {
-    public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IAppDbContext
+    public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
         public DbSet<Order> Orders => Set<Order>();
 
@@ -12,7 +11,7 @@ namespace OrderManagement.Infrastructure.Persistence
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
 
-            modelBuilder.HasSequence<long>(PostgresOrderNumberGenerator.SequenceName);
+            modelBuilder.HasSequence<long>("order_number_seq");
         }
     }
 }

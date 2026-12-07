@@ -6,7 +6,7 @@ using OrderManagement.Api.Endpoints;
 using OrderManagement.Application;
 using OrderManagement.Application.Features.Orders.Queries;
 using OrderManagement.Infrastructure;
-using OrderManagement.Infrastructure.Persistence;
+using OrderManagement.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateSlimBuilder(args);

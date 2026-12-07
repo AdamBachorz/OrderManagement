@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OrderManagement.Domain.Entities;
 
-namespace OrderManagement.Infrastructure.Persistence.Configuration
+namespace OrderManagement.Persistence.Configuration
 {
     public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
     {

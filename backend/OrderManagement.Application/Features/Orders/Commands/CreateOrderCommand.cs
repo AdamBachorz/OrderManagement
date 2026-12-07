@@ -1,6 +1,6 @@
-﻿using OrderManagement.Application.Abstractions;
-using OrderManagement.Application.Abstractions.Persistence;
+﻿using OrderManagement.Application.Abstractions.Generators;
 using OrderManagement.Application.DTOs;
+using OrderManagement.Persistence;
 using OrderManagement.Application.Validators;
 using OrderManagement.Domain.Entities;
 
@@ -9,7 +9,7 @@ namespace OrderManagement.Application.Features.Orders.Commands;
 public sealed record CreateOrderCommand(string? CustomerName, IReadOnlyList<OrderItemInput?>? Items);
 
 public sealed class CreateOrderCommandHandler(
-    IAppDbContext db,
+    AppDbContext db,
     IOrderNumberGenerator orderNumbers,
     TimeProvider timeProvider)
 {

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace OrderManagement.Infrastructure.Persistence.Migrations
+namespace OrderManagement.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class Init : Migration

@@ -1,7 +1,7 @@
 ﻿using OrderManagement.Application.DTOs;
 using OrderManagement.Application.Exceptions;
 using OrderManagement.Domain.Enums;
-using OrderManagement.Infrastructure.Persistence;
+using OrderManagement.Persistence;
 
 namespace OrderManagement.Application.Tests.Features.Orders.Queries
 {

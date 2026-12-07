@@ -2,7 +2,7 @@
 using Moq;
 using OrderManagement.Application.DTOs;
 using OrderManagement.Application.Features.Orders.Commands;
-using OrderManagement.Infrastructure.Persistence;
+using OrderManagement.Persistence;
 
 namespace OrderManagement.Application.Tests.Features.Orders.Commands
 {
